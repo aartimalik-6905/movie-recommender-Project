@@ -2,7 +2,25 @@ import streamlit as st
 import pickle
 import requests
 import pandas as pd
-from streamlit_lottie import st_lottie  # 👈 Import Lottie library
+import os
+
+from streamlit_lottie import st_lottie
+
+from io import BytesIO
+
+def load_pickle_from_url(url):
+    response = requests.get(url)
+    response.raise_for_status()  # Make sure download was successful
+    return pickle.load(BytesIO(response.content))
+
+
+def load_data():
+    movies_url = "https://github.com/aartimalik-6905/movie-recommender-Project/releases/download/v1.0/movies_dict.pkl"
+    similarity_url = "https://github.com/aartimalik-6905/movie-recommender-Project/releases/download/v1.0/similarity.pkl"
+
+    movies = load_pickle_from_url(movies_url)
+    similarity = load_pickle_from_url(similarity_url)
+    return movies, similarity
 
 # --- CONFIGURATION & STYLING ---
 st.set_page_config(
