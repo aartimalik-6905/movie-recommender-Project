@@ -96,7 +96,5 @@ env/
 # macOS
 .DS_Store
 
-# Python pickle files (optional, if you want to push these, remove these lines)
-*.pkl
 
-# If you want to keep your pickle files (movies.pkl, etc.), comment these out or remove
+
